@@ -1,0 +1,163 @@
+classDiagram
+    class Para {
+        -long long kurus_
+        +Para(long long kurus = 0)
+        +liradan(long long, int) Para
+        +metindenOku(string, Para&) bool
+        +yuzde(double oran) Para
+        +operator+ / - / * / += / -=
+        +operator== / <=>
+        +operator<<
+    }
+
+    class Tarih {
+        +int yil
+        +int ay
+        +int gun
+        +operator== / <=>
+        +gecerliMi() bool
+        +birAySonra() Tarih
+        +operator<< / >>
+    }
+
+    class IslemTuru {
+        <<enumeration>>
+        Yatirma
+        Cekme
+        Ucret
+        Faiz
+        GecikmeFaizi
+    }
+
+    class Islem {
+        +IslemTuru tur
+        +Para tutar
+        +Para sonrakiBakiye
+        +Tarih tarih
+        +operator<<
+    }
+
+    class Kuyruk~T~ {
+        -unique_ptr~Dugum~ bas_
+        -Dugum* son_
+        -size_t boyut_
+        +ekle(T)
+        +cikar()
+        +on() const T&
+        +bosMu() bool
+        +boyut() size_t
+        +begin() const_iterator
+        +end() const_iterator
+    }
+
+    class SinirliGunluk~T~ {
+        -Kuyruk~T~ kuyruk_
+        -size_t kapasite_
+        +ekle(T)
+        +boyut() size_t
+        +kapasite() size_t
+        +begin() const_iterator
+        +end() const_iterator
+    }
+
+    class Hesap {
+        <<abstract>>
+        #string no_
+        #Para bakiye_
+        #SinirliGunluk~Islem~ gunluk_
+        +Hesap(const Hesap&) = delete
+        +operator=(const Hesap&) = delete
+        +virtual ~Hesap()
+        +paraCek(Para, Tarih) bool
+        +paraCekGuvenli(Para, Tarih)
+        +paraYatir(Para, Tarih) bool
+        +virtual aySonu(Tarih)*
+        +virtual ozet()* string
+        +virtual turAdi()* string
+        #virtual cekilebilirMi(Para, Tarih) bool
+        #virtual cekimHatasiFirlat(Para, Tarih)
+    }
+
+    class VadesizHesap {
+        -Para ekHesapLimiti_
+        -Para aylikUcret_
+        +aySonu(Tarih) override
+        +ozet() override
+        #cekilebilirMi(Para, Tarih) override
+    }
+
+    class VadeliHesap {
+        -Tarih vadeTarihi_
+        -double yillikFaizOrani_
+        +aySonu(Tarih) override
+        +ozet() override
+        #cekilebilirMi(Para, Tarih) override
+    }
+
+    class KrediKartiHesabi {
+        -Para limit_
+        -double aylikGecikmeFaizOrani_
+        +borc() Para
+        +kullanilabilirLimit() Para
+        +aySonu(Tarih) override
+        +ozet() override
+        #cekilebilirMi(Para, Tarih) override
+    }
+
+    class Musteri {
+        -string musteriNo_
+        -string adSoyad_
+        -vector~shared_ptr~Hesap~~ hesaplar_
+        +hesapBagla(shared_ptr~Hesap~) bool
+        +hesabiVarMi(string) bool
+        +hesap(size_t) Hesap&
+    }
+
+    class Banka {
+        -vector~shared_ptr~Hesap~~ hesaplar_
+        -unordered_map~string, Hesap*~ hesapIndeksi_
+        -vector~Musteri~ musteriler_
+        -Tarih bugun_
+        +musteriEkle(string, string) bool
+        +hesapEkle(shared_ptr~Hesap~) bool
+        +hesapBul(string) Hesap*
+        +ortakEkle(string, string) bool
+        +havale(string, string, Para) bool
+        +havaleGuvenli(string, string, Para)
+        +aySonunuIslet() size_t
+        +enBuyukIslemler(size_t) vector~IslemKaydi~
+        +eksiBakiyeliHesaplar() vector~const Hesap*~
+        +toplamMevduat() Para
+        +bakiyeyeGoreSiraliHesaplar() vector~const Hesap*~
+        +ornekVeriEkle() bool
+    }
+
+    class BankaHatasi {
+        <<runtime_error>>
+    }
+    class YetersizBakiye
+    class HesapBulunamadi
+    class VadeDolmadi
+    class GecersizIslem
+
+    Hesap <|-- VadesizHesap
+    Hesap <|-- VadeliHesap
+    Hesap <|-- KrediKartiHesabi
+
+    SinirliGunluk~T~ *-- Kuyruk~T~ : kompozisyon
+    Hesap *-- SinirliGunluk~T~ : gunluk_
+    Hesap *-- Para : bakiye_
+    Islem --> IslemTuru
+    Islem *-- Para
+    Islem *-- Tarih
+    SinirliGunluk~T~ ..> Islem
+
+    Banka *-- Musteri : musteriler_
+    Banka o-- Hesap : shared_ptr + O(1) indeks
+    Musteri o-- Hesap : shared_ptr (ortak)
+    Banka *-- Tarih : bugun_
+
+    BankaHatasi <|-- YetersizBakiye
+    BankaHatasi <|-- HesapBulunamadi
+    BankaHatasi <|-- VadeDolmadi
+    BankaHatasi <|-- GecersizIslem

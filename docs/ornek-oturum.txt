@@ -1,0 +1,102 @@
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-11-30)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Lütfen geçerli bir sayı girin.
+Seçiminiz: Örnek müşteriler ve hesaplar yüklendi (tarih: 2026-11-30).
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-11-30)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Hesap no: [Vadesiz] TR0001  bakiye 1250,00 TL  (ek hesap limiti 1000,00 TL)
+Sahipler: Ayşe Yılmaz, Mehmet Kaya
+Son işlemler (eskiden yeniye):
+  2026-11-02  YATIRMA         2000,00 TL  bakiye 2000,00 TL
+  2026-11-17  CEKME            750,00 TL  bakiye 1250,00 TL
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-11-30)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Hesap no: Tutar (TL): [Vadeli] TR0002: vade dolmadan çekim yapılamaz (vade 2027-05-01).
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-11-30)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Kaynak hesap no: Hedef hesap no: Tutar (TL): Havale başarısız: [Vadesiz] TR0001: yetersiz bakiye (istenen 5000,00 TL, kullanılabilir 2250,00 TL).
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-11-30)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Kaynak hesap no: Hedef hesap no: Tutar (TL): Havale tamamlandı: TR0001 -> TR0003 (250,00 TL)
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-11-30)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Ay sonu işlendi (yeni tarih 2026-12-31): 3 hesap güncellendi.
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-12-31)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Hesap no: [Vadesiz] TR0001  bakiye 995,00 TL  (ek hesap limiti 1000,00 TL)
+Sahipler: Ayşe Yılmaz, Mehmet Kaya
+Son işlemler (eskiden yeniye):
+  2026-11-02  YATIRMA         2000,00 TL  bakiye 2000,00 TL
+  2026-11-17  CEKME            750,00 TL  bakiye 1250,00 TL
+  2026-11-30  CEKME            250,00 TL  bakiye 1000,00 TL
+  2026-12-31  UCRET              5,00 TL  bakiye 995,00 TL
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-12-31)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: 
+--- Banka Raporları ---
+Müşteri sayısı: 3 | Hesap sayısı: 3
+Toplam pozitif mevduat: 11195,00 TL
+
+Müşteriler:
+  M001 - Ayşe Yılmaz (2 hesap)
+  M002 - Mehmet Kaya (1 hesap)
+  M003 - Zeynep Demir (1 hesap)
+
+Eksi bakiyeli hesaplar:
+  [KrediKarti] TR0003  bakiye -1303,13 TL  (borç 1303,13 TL / limit 15000,00 TL, gecikme %4.25)
+
+Bakiyeye göre sıralı hesaplar (büyükten küçüğe):
+  [Vadeli] TR0002  bakiye 10200,00 TL  (vade 2027-05-01, yıllık %24.00)
+  [Vadesiz] TR0001  bakiye 995,00 TL  (ek hesap limiti 1000,00 TL)
+  [KrediKarti] TR0003  bakiye -1303,13 TL  (borç 1303,13 TL / limit 15000,00 TL, gecikme %4.25)
+
+En büyük 10 işlem (öbek ile):
+  1. [TR0002] 2026-11-01  YATIRMA        10000,00 TL  bakiye 10000,00 TL
+  2. [TR0001] 2026-11-02  YATIRMA         2000,00 TL  bakiye 2000,00 TL
+  3. [TR0003] 2026-11-10  CEKME           1800,00 TL  bakiye -1800,00 TL
+  4. [TR0001] 2026-11-17  CEKME            750,00 TL  bakiye 1250,00 TL
+  5. [TR0003] 2026-11-20  YATIRMA          300,00 TL  bakiye -1500,00 TL
+  6. [TR0001] 2026-11-30  CEKME            250,00 TL  bakiye 1000,00 TL
+  7. [TR0003] 2026-11-30  YATIRMA          250,00 TL  bakiye -1250,00 TL
+  8. [TR0002] 2026-12-31  FAIZ             200,00 TL  bakiye 10200,00 TL
+  9. [TR0003] 2026-12-31  GECIKME_FAIZI     53,13 TL  bakiye -1303,13 TL
+  10. [TR0001] 2026-12-31  UCRET              5,00 TL  bakiye 995,00 TL
+
+====== KumbaraBank ====== (simülasyon tarihi: 2026-12-31)
+1) Müşteri ekle       2) Hesap aç               3) Ortak hesaba ortak ekle
+4) Para yatır         5) Para çek               6) Havale
+7) Hesap özeti        8) Ay sonunu işlet        9) Örnek veri yükle
+10) Raporlar          0) Çıkış
+Seçiminiz: Çıkış yapılıyor.

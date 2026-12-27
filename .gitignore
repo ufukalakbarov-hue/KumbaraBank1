@@ -1,0 +1,25 @@
+# Derleme çıktıları
+build/
+build-asan/
+build-clang/
+out/
+cmake-build-*/
+
+# IDE ve editör dosyaları
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Geçici dosyalar
+*.o
+*.obj
+*.exe
+*.out
+*.log
